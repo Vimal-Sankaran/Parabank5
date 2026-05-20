@@ -96,4 +96,21 @@ public class EntityHelper {
                 .findFirst()
                 .orElse(null);
     }
+
+    public void updateCustomerDetails( String id,Customer updatedCustomer) {
+
+        List<ParabankData> allData = readJson();
+
+        for (ParabankData data : allData) {
+
+            if (data.getId().equals(id)) {
+
+                data.setCustomer(updatedCustomer);
+
+                break;
+            }
+        }
+
+        writeJson(allData);
+    }
 }
